@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-book: bookIntro 3.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes bookIntro {
+    from {
+      transform: rotateY(-1080deg) scale(0.15);
+    }
+    to {
+      transform: rotateY(0deg) scale(1);
+    }
+  }
+}
+
+body {
+  background: #000;
+}
