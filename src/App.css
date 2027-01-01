@@ -2,6 +2,7 @@
 
 @theme {
   --animate-book: bookIntro 3.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-spin-front: spinFront 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes bookIntro {
     from {
@@ -11,8 +12,21 @@
       transform: rotateY(0deg) scale(1);
     }
   }
+
+  @keyframes spinFront {
+    from {
+      transform: rotateY(180deg);
+    }
+    to {
+      transform: rotateY(360deg);
+    }
+  }
 }
 
 body {
-  background: #000;
+  /* background: url("/background.png") center / cover no-repeat fixed;*/
+  /* background: #f6f5ea; */
+  background:
+    radial-gradient(#d5cdb8 1.5px, transparent 1.5px) 0 0 / 24px 24px,
+    #f6f5ea;
 }

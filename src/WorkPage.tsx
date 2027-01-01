@@ -1,70 +1,57 @@
-// Replace these with your own projects and Behance links
-const projects = [1, 2, 3, 4, 5, 6].map((n) => ({
-  title: `Project ${n}`,
-  text: "A short line about this project.",
-  image: `/works/work${n}.jpg`,
-  link: "https://www.behance.net/your-project-link",
-}));
+const pages = {
+  left: { heading: "Selected work", numbers: [1, 2, 3] },
+  right: { heading: "Side projects", numbers: [4, 5, 6] },
+};
 
-const tape = "absolute h-[8%] w-[8%] bg-[#1f7fd1]";
+const fonts =
+  "@import url('https://fonts.googleapis.com/css2?family=Caveat&family=Instrument+Serif&display=swap');";
 
-function WorkPage({ side }: { side: "left" | "right" }) {
-  const left = side === "left";
-  const list = left ? projects.slice(0, 3) : projects.slice(3);
-  const edge = left ? "right-0" : "left-0";
+export default function FeatureSpread({
+  side,
+  onHoverImage,
+}: {
+  side: "left" | "right";
+  onHoverImage: (src: string | null) => void;
+}) {
+  const { heading, numbers } = pages[side];
 
   return (
-    <div className="@container relative size-full overflow-hidden bg-[#f4f3ef] bg-[radial-gradient(#bbb_1px,transparent_1px)] bg-size-[12px_12px] text-[#222] backface-hidden">
-      <span className={`${tape} ${edge} top-0`} />
-      <span className={`${tape} ${edge} top-[34%]`} />
-      <span className={`${tape} ${edge} bottom-0`} />
-
-      <div
-        className={`absolute flex flex-col justify-between ${
-          left
-            ? "inset-x-[9%] top-[5%] bottom-[23%]"
-            : "top-[5%] bottom-[5%] left-[23%] right-[6%]"
-        }`}
-      >
-        {list.map((p, i) => (
-          <a
-            key={p.image}
-            href={p.link}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(e) => e.stopPropagation()} // stops the page from turning
-            className={`group flex items-center gap-[4cqw] ${
-              i % 2 ? "flex-row-reverse text-right" : ""
-            }`}
-          >
-            <img
-              src={p.image}
-              alt={p.title}
-              className="aspect-square w-[36%] rounded-full border border-[#555] object-cover p-[1cqw] transition-transform group-hover:scale-110"
-            />
-            <span className="flex-1">
-              <span className="block border-b border-[#555] text-[5cqw] font-semibold uppercase group-hover:text-[#1f7fd1]">
-                {p.title}
-              </span>
-              <span className="block font-mono text-[3.5cqw]">{p.text}</span>
-            </span>
-          </a>
-        ))}
+    <div className="@container size-full">
+      <style>{fonts}</style>
+      <div className="flex size-full flex-col justify-between p-[6cqw] text-[#4a2d1f] bg-[radial-gradient(#c9bba8_1px,transparent_1px)] bg-size-[5cqw_5cqw]">
+        <h2
+          className={`font-['Instrument_Serif',serif] text-[13cqw] leading-none ${
+            side === "left" ? "order-last" : "text-right"
+          }`}
+        >
+          {heading}
+        </h2>
+        {numbers.map((n) => {
+          const src = `https://picsum.photos/seed/feature-${n}/600/600`;
+          const flip = n % 2 === 0;
+          return (
+            <article
+              key={n}
+              className={`flex items-center gap-[4cqw] ${flip ? "flex-row-reverse text-right" : ""}`}
+            >
+              <img
+                src={src}
+                alt={`Project ${n}`}
+                onMouseEnter={() => onHoverImage(src)}
+                className="aspect-square w-[40cqw] rounded-full border border-[#4a2d1f]/40 object-cover p-[1.5cqw]"
+              />
+              <div className="min-w-0 flex-1">
+                <h3 className="border-b border-[#4a2d1f]/50 font-['Instrument_Serif',serif] text-[7cqw]">
+                  Project {n}
+                </h3>
+                <p className="mt-[1cqw] font-['Caveat',cursive] text-[4.5cqw] leading-tight">
+                  Add a short line about what you made and your role in it.
+                </p>
+              </div>
+            </article>
+          );
+        })}
       </div>
-
-      {left ? (
-        <h2 className="absolute bottom-[4%] left-[9%] text-[14cqw] leading-[0.85] font-bold">
-          Feat-
-          <br />
-          ured
-        </h2>
-      ) : (
-        <h2 className="absolute top-1/2 left-[12%] -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[14cqw] font-bold whitespace-nowrap">
-          Works
-        </h2>
-      )}
     </div>
   );
 }
-
-export default WorkPage;
